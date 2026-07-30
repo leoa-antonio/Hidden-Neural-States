@@ -1,38 +1,51 @@
-# Hidden-Neural-States
+# Hidden Neural States
+
 ## Project Overview
-Neural activity is typically high-dimensional and noisy making it very difficult to interpret directly. Neural population recordings often record from thousands of neurons at once, resulting in a large matrix of neural responses over time. However, in many systems, the true structure maybe of a lower-dimension, i.e., a hidden neural state evolves over time while the recorded activity is simply a noisy projection of that state. 
 
-The goal of this project is to simulate a hidden dynamical system, generate noisy data from it, and then attempt to recover the underlying latent structure using PCA, SVD, and state-space modeling. Ultimately, it aims to recover the neural dynamics from high-dimensional and noisy neural data.
-## Core Idea
-The project begins with a low dimensional state: $x_t = \text{ hidden neural state}$. This state evolves according to linear dynamics described by the equation:
+Neural activity is often high-dimensional, noisy, and difficult to interpret directly. Modern neuroscience experiments can simultaneously record from hundreds or thousands of neurons, producing large matrices of neural activity over time. However, much of this activity is believed to arise from a much lower-dimensional hidden neural state that evolves according to underlying dynamical principles.
+
+This project explores that idea computationally.
+
+Beginning from a simple latent dynamical system, the project simulates high-dimensional neural population activity and investigates whether the original hidden dynamics can be recovered using classical dimensionality reduction techniques such as Principal Component Analysis (PCA) and Singular Value Decomposition (SVD). It concludes by connecting these ideas to state-space models used in modern computational neuroscience.
+
+---
+
+## Mathematical Model
+
+The hidden latent state evolves according to a linear dynamical system
 
 $$
-x_{t+1} = Ax_{t} + w_{t}
+x_{t+1}=Ax_t+w_t
 $$
 
-A simulated neural population then observes this state through a noisy linear readout:
+where
 
-$$
-y_{t} = Cx_{t} + \varepsilon_{t}
-$$
-
-where<br>
-- $x_t$ is the low dimensional hidden state
-- $A$ controls the dynamics
-- $C$ maps hidden states onto observed neurons
-- $y_{t}$ is the observed neural population activity
+- $x_t$ is the hidden latent state
+- $A$ governs the dynamics
 - $w_t$ is process noise
-- $\varepsilon_t$ is observation noise<br>
 
-The project then uses dimensionality reduction methods to ask whether the hidden state can be recovered from the observed neural data.
-## Project Structure
+A population of neurons observes this hidden state through a noisy linear projection
 
-```text
-hidden-neural-states/
-│
-├── README.md
-├── requirements.txt
-├── environment.yml
+$$
+y_t=Cx_t+\varepsilon_t
+$$
+
+where
+
+- $C$ is the observation matrix
+- $y_t$ is the observed neural activity
+- $\varepsilon_t$ is observation noise
+
+The central question is:
+
+> Can the hidden low-dimensional dynamics be recovered from noisy high-dimensional neural recordings?
+
+---
+
+# Repository Structure
+
+```
+Hidden-Neural-States/
 │
 ├── notebooks/
 │   ├── 01_latent_dynamics.ipynb
@@ -49,55 +62,158 @@ hidden-neural-states/
 │   └── metrics.py
 │
 ├── figures/
-│   ├── latent_trajectory.png
-│   ├── neural_activity_heatmap.png
-│   ├── pca_reconstruction.png
-│   └── noise_comparison.png
-│
 ├── reports/
-│   └── project_summary.pdf
-│
-└── data/
-    └── simulated/
+├── data/
+├── requirements.txt
+├── environment.yml
+└── README.md
 ```
 
-## Folder Descriptions
+---
 
-### notebooks/
-This folder contains the central educational reports. Each notebook adds an additional layer to the project. 
+# Notebook Overview
 
-#### 01_latent_dynamics.ipynb
-Introduces the hidden dynamical system. This notebook simulates simple 2D linear trajectories such as:
-- stable and unstable fixed point dynamics
-- rotational dynamics
-- damped oscillations
+## 01 — Hidden Latent Dynamics
 
-#### 02_neural_population_simulation.ipynb
-Generates synthetic neural activity from the hidden state. The hidden trajectory is projected onto a higher-dimensional neural population using a random observation matrix. 
+Introduces linear dynamical systems and simulates several two-dimensional hidden trajectories, including
 
-### src/
-This folder contains the reusable Python code
+- Stable systems
+- Rotational dynamics
+- Damped oscillations
 
-#### dynamics.py
-Functions for generating 2D linear system and various types of rotation matrices. Functions include:
-```text
-- simulate_linear_system
-- rotation_matrix
-- damped_rotation_matrix
-```
+Key concepts:
 
-#### simulations.py
-Functions for generating neural population activity from latent states. Functions include:
-```text
-- generate_observation_matrix
-- simulate_neural_activity
-- add_observation_noise
-```
+- Linear dynamical systems
+- Eigenvalues
+- Stability
+- Phase portraits
 
-## Project Status 
-This project is currently under development as a summer computational neuroscience artifact. Planned extensions include: 
-* nonlinear latent dynamics 
-* Poisson spike generation 
-* Kalman filtering 
-* comparison of PCA with factor analysis 
-* application to publicly available neural datasets
+---
+
+## 02 — Neural Population Simulation
+
+Projects the latent trajectory into a higher-dimensional neural population using a linear observation model.
+
+Key concepts:
+
+- Observation matrices
+- Neural population activity
+- Signal plus noise models
+- High-dimensional representations
+
+---
+
+## 03 — PCA and SVD Recovery
+
+Applies PCA and SVD to recover the latent structure from simulated neural recordings.
+
+Topics include
+
+- Principal Component Analysis
+- Singular Value Decomposition
+- Variance explained
+- Neural manifold recovery
+- Reconstruction error
+
+---
+
+## 04 — Noise and Dimensionality
+
+Investigates how recovery performance changes as observation noise increases.
+
+Recovery quality is evaluated using
+
+- Reconstruction error
+- Subspace similarity
+- Latent-state correlation
+
+---
+
+## 05 — State-Space Extension
+
+Connects the simulation framework to state-space models used throughout computational neuroscience.
+
+Topics include
+
+- Hidden state estimation
+- Process vs. observation noise
+- Motivation for Kalman filtering
+- Latent dynamical systems
+
+---
+
+# Source Code
+
+The `src` directory contains reusable implementations of the mathematical components used throughout the notebooks.
+
+### `dynamics.py`
+
+Simulation of latent dynamical systems.
+
+### `simulation.py`
+
+Generation of neural population activity from hidden states.
+
+### `dimensionality_reduction.py`
+
+Implementations of PCA, SVD, reconstruction, and variance analysis.
+
+### `visualization.py`
+
+Reusable plotting functions for trajectories, neural activity, and dimensionality reduction.
+
+### `metrics.py`
+
+Evaluation metrics including
+
+- Reconstruction error
+- Subspace similarity
+- Latent-state correlation
+
+---
+
+# Main Results
+
+This project demonstrates that
+
+- High-dimensional neural activity can arise from simple low-dimensional latent dynamics.
+- PCA and SVD successfully recover much of the latent structure when observation noise is low.
+- Recovery quality deteriorates as observation noise increases.
+- State-space models provide a principled framework for modeling hidden neural dynamics beyond static dimensionality reduction.
+
+---
+
+# Technologies
+
+- Python
+- NumPy
+- SciPy
+- scikit-learn
+- Matplotlib
+- Jupyter Notebook
+
+---
+
+# Learning Objectives
+
+This project was created as a computational neuroscience learning project to develop an understanding of
+
+- Linear dynamical systems
+- Neural population coding
+- Matrix decompositions
+- Dimensionality reduction
+- Statistical learning
+- State-space models
+
+Rather than implementing the most sophisticated algorithms possible, the focus is on building intuition for how mathematical models can reveal hidden structure in neural data.
+
+---
+
+# Future Extensions
+
+Planned extensions include
+
+- Nonlinear latent dynamics
+- Kalman filtering
+- Factor Analysis
+- Applications to publicly available neural datasets
